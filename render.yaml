@@ -1,0 +1,35 @@
+envVarGroups:
+  - name: splitwisely-runtime
+    envVars:
+      - {key: APP_MODE, value: LIVE_MODE}
+      - {key: COOKIE_SECURE, value: "true"}
+      - {key: WEB_ORIGIN, sync: false}
+      - {key: DATABASE_URL, sync: false}
+      - {key: REDIS_URL, sync: false}
+      - {key: S3_REGION, sync: false}
+      - {key: S3_BUCKET, sync: false}
+      - {key: S3_ENDPOINT, sync: false}
+      - {key: S3_PUBLIC_ENDPOINT, sync: false}
+      - {key: S3_ACCESS_KEY, sync: false}
+      - {key: S3_SECRET_KEY, sync: false}
+      - {key: GROQ_API_KEY, sync: false}
+      - {key: OPENAI_API_KEY, sync: false}
+services:
+  - type: web
+    name: splitwisely-api
+    runtime: node
+    buildCommand: corepack enable && pnpm install --frozen-lockfile
+    preDeployCommand: node scripts/setup.mjs
+    startCommand: node server/api.mjs
+    healthCheckPath: /api/ready
+    envVars:
+      - {fromGroup: splitwisely-runtime}
+      - {key: NODE_VERSION, value: 24.16.0}
+  - type: worker
+    name: splitwisely-worker
+    runtime: node
+    buildCommand: corepack enable && pnpm install --frozen-lockfile
+    startCommand: node server/worker.mjs
+    envVars:
+      - {fromGroup: splitwisely-runtime}
+      - {key: NODE_VERSION, value: 24.16.0}

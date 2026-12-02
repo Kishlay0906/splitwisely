@@ -1,0 +1,16 @@
+name: Splitwisely checks
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: {version: 10.28.2}
+      - uses: actions/setup-node@v4
+        with: {node-version-file: .nvmrc, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck && pnpm test && pnpm build
+      - run: cp .env.example .env && docker compose up -d --build --wait
+      - run: pnpm test:integration
+      - run: pnpm exec playwright install --with-deps chromium && pnpm test:e2e

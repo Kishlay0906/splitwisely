@@ -1,0 +1,33 @@
+{
+  "name": "splitwisely",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.2",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch server/api.mjs",
+    "worker": "node --env-file-if-exists=.env server/worker.mjs",
+    "migrate": "node --env-file-if-exists=.env scripts/setup.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:integration": "node --env-file-if-exists=.env --test tests/integration.mjs",
+    "test:e2e": "node --test tests/browser.mjs",
+    "typecheck": "pnpm --filter @splitwisely/web typecheck",
+    "build": "pnpm --filter @splitwisely/web build"
+  },
+  "dependencies": {
+    "fastify": "^5.6.2",
+    "@fastify/cookie": "^11.0.2",
+    "socket.io": "^4.8.1",
+    "@socket.io/redis-adapter": "^8.3.0",
+    "pg": "^8.16.3",
+    "drizzle-orm": "^0.44.7",
+    "ioredis": "^5.8.2",
+    "bullmq": "^5.63.0",
+    "@aws-sdk/client-s3": "^3.939.0",
+    "@aws-sdk/s3-request-presigner": "^3.939.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.1"
+  }
+}
